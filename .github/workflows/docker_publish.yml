@@ -1,0 +1,28 @@
+name: Publicar imagen docker
+
+on: 
+    push:
+        branches:
+            - main
+
+jobs:
+    build-and-push:
+        runs-on: ubuntu-latest
+
+        steps:
+
+            - name: descargar el codigo del repo
+              uses: actions/checkout@v4
+
+            - name: iniciar sesion en dockerhub
+              uses: doker/login-actions@v3
+              with:
+                username: ${{ secrets.NAMEDOCKER_SECRET}}
+                password: ${{ secrets.DOKERMAIN_SECRET}}
+
+            - name: construir y subir
+              uses: docker/build-push-action@v7
+              with:
+               context: .
+               push: yes
+               tags: ${{ secrets.NAMEDOCKER_SECRET}}/productoms:latest
