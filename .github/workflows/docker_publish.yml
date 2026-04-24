@@ -24,5 +24,5 @@ jobs:
               uses: docker/build-push-action@v7
               with:
                context: .
-               push: yes
+               push: true
                tags: ${{ secrets.NAMEDOCKER_SECRET}}/productoms:latest
