@@ -15,7 +15,7 @@ jobs:
               uses: actions/checkout@v4
 
             - name: iniciar sesion en dockerhub
-              uses: doker/login-actions@v3
+              uses: docker/login-actions@v3
               with:
                 username: ${{ secrets.NAMEDOCKER_SECRET}}
                 password: ${{ secrets.DOKERMAIN_SECRET}}
